@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For Githu ❤️</title>
+    <style>
+        :root {
+            --bg-color: #ffc1cc; 
+            --lightest-pink: #fff5f8; 
+            --yes-green: #4cd137;
+            --no-red: #ff4757;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            /* Prevents bouncing/scrolling on mobile */
+            height: -webkit-fill-available; 
+            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            touch-action: none;
+        }
+
+        /* --- Background Rain --- */
+        .rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .rain-text {
+            position: absolute;
+            color: rgba(255, 105, 180, 0.4);
+            font-weight: bold;
+            top: -50px;
+            animation: fall linear forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh); }
+        }
+
+        /* --- Main 3D Container (Responsive) --- */
+        .container {
+            background: linear-gradient(145deg, #fff9fb, #ffeef5);
+            width: 85%; /* Responsive width */
+            max-width: 350px;
+            padding: 30px 20px;
+            border-radius: 40px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            box-shadow: 15px 15px 40px #d9a3ae, -10px -10px 40px #ffdfebea;
+            border: 3px solid rgba(255, 255, 255, 0.9);
+        }
+
+        .sunflower {
+            font-size: 70px; /* Scaled for mobile */
+            display: inline-block;
+            filter: drop-shadow(0 8px 8px rgba(0,0,0,0.1));
+            animation: sway 4s ease-in-out infinite;
+        }
+
+        @keyframes sway {
+            0%, 100% { transform: rotate(-8deg) scale(1); }
+            50% { transform: rotate(8deg) scale(1.05); }
+        }
+
+        h2 {
+            color: #d63384;
+            font-size: 1.4rem;
+            margin: 20px 0;
+            line-height: 1.3;
+        }
+
+        /* --- Buttons --- */
+        .btn-container {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            min-height: 100px;
+            align-items: center;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            color: white;
+            padding: 15px 30px;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #yes-btn { 
+            background: var(--yes-green);
+            z-index: 11;
+        }
+        
+        #no-btn {
+            background: var(--no-red);
+            position: fixed;
+            z-index: 1000;
+            /* Slightly faster transition for touch responsiveness */
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /* --- Footer --- */
+        .footer {
+            position: fixed;
+            bottom: 15px;
+            width: 100%;
+            text-align: center;
+            color: #d63384;
+            font-weight: 900;
+            letter-spacing: 1px;
+            font-size: 0.75rem;
+            z-index: 5;
+        }
+
+        /* --- Hearts --- */
+        .heart-group {
+            position: fixed;
+            font-size: 30px;
+            pointer-events: none;
+            z-index: 1100;
+            animation: floatUp 2.5s ease-out forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-110vh) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="rain-container" id="rain-container"></div>
+
+    <div class="container">
+        <div class="sunflower">🌻</div>
+        <h2 id="main-text">Githu, can you be my valentine?</h2>
+        
+        <div class="btn-container">
+            <button id="yes-btn" class="btn" onclick="celebrate()">Yes!</button>
+            <button id="no-btn" class="btn">No</button>
+        </div>
+    </div>
+
+    <div class="footer">MADE WITH LOVE FROM MINADA</div>
+
+    <script>
+        const noBtn = document.getElementById('no-btn');
+        const rainContainer = document.getElementById('rain-container');
+
+        // Initial "No" placement: Centered under the "Yes" button initially
+        function initNoButton() {
+            const rect = document.getElementById('yes-btn').getBoundingClientRect();
+            noBtn.style.left = (rect.right + 20) + 'px';
+            noBtn.style.top = rect.top + 'px';
+        }
+        window.onload = initNoButton;
+
+        const flyAway = (e) => {
+            // Mobile padding to keep it within view
+            const padding = 40; 
+            const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+            const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+            const newX = Math.max(padding, Math.random() * maxX);
+            const newY = Math.max(padding, Math.random() * maxY);
+
+            noBtn.style.left = `${newX}px`;
+            noBtn.style.top = `${newY}px`;
+        };
+
+        // Listen for both mouse and touch
+        noBtn.addEventListener('mouseover', flyAway);
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault(); // Prevents clicking the button on mobile
+            flyAway();
+        });
+
+        // Background Text Rain
+        setInterval(() => {
+            const text = document.createElement('div');
+            text.innerText = "I love you";
+            text.classList.add('rain-text');
+            text.style.left = Math.random() * 90 + 'vw';
+            const duration = Math.random() * 3 + 4;
+            text.style.animationDuration = duration + 's';
+            rainContainer.appendChild(text);
+            setTimeout(() => text.remove(), duration * 1000);
+        }, 800);
+
+        function celebrate() {
+            document.getElementById('main-text').innerHTML = "Yay! See you soon! ❤️";
+            // Heart burst
+            for(let i = 0; i < 20; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-group');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 90 + 'vw';
+            heart.style.top = '100vh';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 2500);
+        }
+
+        // Adjust "No" button if screen orientation changes
+        window.addEventListener('resize', initNoButton);
+    </script>
+</body>
+</html>
